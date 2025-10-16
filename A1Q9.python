@@ -1,0 +1,16 @@
+# Program to accept integer value as command line argument
+# and check if it is between 1 to 50
+# check_range.py
+
+import sys
+
+
+if len(sys.argv) < 2:
+    print("Please provide a number as command line argument.")
+else:
+    num = int(sys.argv[1])   
+
+    if 1 <= num <= 50:
+        print("okay")
+    else:
+        print("out of range")

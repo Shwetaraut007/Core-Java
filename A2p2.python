@@ -1,0 +1,5 @@
+text = input("Enter a string: ")
+
+print("Alternate characters (Left to Right):", text[::2])
+
+print("Alternate characters (Right to Left):",text[::-2])

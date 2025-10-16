@@ -1,0 +1,6 @@
+def change_char(s):
+    first_char = s[0]
+    return first_char + s[1:].replace(first_char, '$')
+string = "restart"
+result = change_char(string)
+print(result)

@@ -1,0 +1,11 @@
+def word_count(sentence):
+    words = sentence.split()
+    count = {}
+    for word in words:
+        word = word.lower()  
+        count[word] = count.get(word, 0) + 1
+    return count
+
+sentence = "hi i am pooja"
+result = word_count(sentence)
+print(result)

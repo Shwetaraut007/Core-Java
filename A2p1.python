@@ -1,0 +1,10 @@
+my_list = []
+
+n = int(input("Enter number of elements: "))
+for i in range(n):
+    element = input(f"Enter element {i+1}: ")
+    my_list.append(element)
+
+print("Original list:", my_list)
+
+print("List in reverse order:",my_list[::-1])
