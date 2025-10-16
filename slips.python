@@ -1,0 +1,423 @@
+                                          Java   Slip-1
+
+Q1)  Write a ‘java’ program to display characters from ‘A’ to ‘Z’. . 
+
+Ans:   public class Alphabet 
+         {
+             public static void main(String[] args) 
+              {
+                  System.out.println("Characters from A to Z:");
+                  for(char c = 'A'; c <= 'Z'; c++)
+                   {
+                      System.out.print(c + " ");
+                   }
+              }
+          }
+
+
+                               Java     Slip-2
+
+Q1)   Write a java program to display all the vowels from a given string. 
+
+Ans:import java.util.Scanner;
+        public class VowelExtractor 
+      {
+          public static void main(String[] args) 
+          {
+              Scanner sc = new Scanner(System.in);
+              System.out.print("Enter a string: ");
+             String str = sc.nextLine();
+
+             System.out.print("Vowels in the string: ");
+             for (int i = 0; i < str.length(); i++) 
+            {
+               char ch = str.charAt(i);
+               if ("AEIOUaeiou".indexOf(ch) != -1)
+                {  
+                    System.out.print(ch + " ");
+                }
+            }
+           sc.close();
+       }
+    }
+
+
+                                   Java     Slip-3
+
+Q1)  Write a ‘java’ program to check whether given number is Armstrong or not. 
+     (Use static keyword)  
+
+Ans:  import java.util.Scanner;
+         public class ArmstrongCheck
+       {
+           static boolean isArmstrong(int n) 
+           {
+                int sum = 0, temp = n, digits = String.valueOf(n).length();
+               while (temp > 0)
+              {
+                    int r = temp % 10;
+                   sum += Math.pow(r, digits);
+                   temp /= 10;
+              }
+              return sum == n;
+         }
+        public static void main(String[] args)
+         {
+              int n = new Scanner(System.in).nextInt();
+               System.out.println(n + (isArmstrong(n) ? " is " : " is not ") + "an Armstrong number.");
+          }
+   }
+
+
+ 
+                          
+                               Java    Slip-5
+
+      Q1)  Write a java program to display following pattern: 
+              5 
+             4 5 
+            3 4 5 
+            2 3 4 5 
+           1 2 3 4 5 
+ 
+    Ans: public class NumberPattern
+         {
+            public static void main(String[] args)
+             {
+                  int n = 5; 
+                  for (int i = n; i >= 1; i--)
+                  {
+                      for (int j = i; j <= n; j++)
+                     {
+                        System.out.print(j + " ");
+                     }
+                    System.out.println();
+                }
+            }
+        }
+
+                            Java    Slip-6
+
+
+   Q1)   Write a Python GUI program to create a label and change the label font style (font 
+    name, bold, size) using tkinter module.
+
+    Ans:  import java.util.Scanner;
+              class NumberIsZeroException extends Exception 
+           {
+              NumberIsZeroException(String msg) { super(msg); }
+          }
+         public class SumFirstLastDigit
+         {
+             static int sumFirstLast(int n) throws NumberIsZeroException 
+                {
+                    if(n == 0) throw new NumberIsZeroException("Number Is Zero");
+                    return n%10 + Integer.parseInt(Integer.toString(n).substring(0,1));
+                }
+             public static void main(String[] args) throws Exception
+              {
+                  int n = new Scanner(System.in).nextInt();
+                  try { System.out.println("Sum of first and last digit: " + sumFirstLast(n)); 
+              }
+            catch(NumberIsZeroException e) { System.out.println("Exception: " + e.getMessage());  }
+      }
+}
+
+
+                                     Java    Slip-8
+
+
+   Q2)  Write a java program to display the files having extension .txt from a given   
+   directory.  
+
+   Ans: import java.io.File;
+   import java.util.Scanner;
+   public class ListTxtFiles
+  {
+     public static void main(String[] args)
+     {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter directory path: ");
+        String dirPath = sc.nextLine();
+
+        File dir = new File(dirPath);
+
+        if (!dir.isDirectory()) {
+            System.out.println("Invalid directory!");
+            sc.close();
+            return;
+       }
+
+        String[] files = dir.list((d, name) -> name.endsWith(".txt"));
+
+        if (files != null && files.length > 0) 
+         {
+            System.out.println("\n.txt files in directory:");
+            for (String file : files) 
+            {
+                System.out.println(file);
+            }
+        }
+        else
+          {
+            System.out.println("No .txt files found in the directory.");
+          }
+        sc.close();
+    }
+}
+
+ 
+                   
+                                     Java    Slip-9
+
+
+   Q1)  Write a java Program to display following pattern: 
+          1 
+          0 1 
+          0 1 0 
+          1 0 1 0 
+
+    Ans:  public class Pattern 
+            {
+                public static void main(String[] args)
+              {
+                   int rows = 4;
+                   for (int i = 1; i <= rows; i++) 
+                     {
+                         for (int j = 1; j <= i; j++)
+                           {
+                               System.out.print((i + j) % 2 + " ");
+                           }
+                          System.out.println();
+                      }
+                }
+           }
+
+
+
+                                Java    Slip-12
+
+
+   Q1)    Write a java program to display each String in reverse order from a String array.
+
+    Ans:  public class ReverseStringsArray 
+            {
+                public static void main(String[] args)
+                 {
+                      String[] arr = {"Hello", "World", "Java", "Programming"};
+                     System.out.println("Original Array:");
+                     for (String s : arr) System.out.print(s + " ");
+                    System.out.println("\n\nReversed Strings:");
+                     for (String s : arr) 
+                   {
+                       String reversed = "";
+                        for (int i = s.length() - 1; i >= 0; i--)
+                        {
+                            reversed += s.charAt(i);
+                        }
+                     System.out.println(reversed);
+                  }
+            }
+       }
+
+
+ 
+
+                                      Java   Slip-13
+
+
+     Q1)Write a java program to accept ‘n’ integers from the user & store them in an 
+     ArrayList collection. Display the elements of ArrayList collection in reverse order. 
+
+    Ans: import java.util.ArrayList;
+            import java.util.Scanner;
+            public class ReverseArrayList 
+            {
+                public static void main(String[] args) 
+                   {
+                        Scanner sc = new Scanner(System.in);
+                         ArrayList<Integer> list = new ArrayList<>();
+                       System.out.print("Enter number of elements: ");
+                       int n = sc.nextInt();
+                       System.out.println("Enter " + n + " integers:");
+                       for (int i = 0; i < n; i++)
+                      {
+                         list.add(sc.nextInt());
+                      }
+                         System.out.println("\nArrayList in reverse order:");
+                        for (int i = list.size() - 1; i >= 0; i--) 
+                         {
+                            System.out.print(list.get(i) + " ");
+                         }
+                     sc.close();
+                 }
+         }
+
+
+
+
+                                  Java    Slip-17
+
+
+   Q1)    Write a java Program to accept ‘n’ no’s through command line and store only        
+    armstrong no’s  into the array and display that array. 
+ 
+     Ans:  import java.util.ArrayList;
+              public class ArmstrongArray
+             {
+                  static boolean isArmstrong(int n)
+                 {
+                      int sum = 0, t = n, d = String.valueOf(n).length();
+                      while (t > 0) { sum += Math.pow(t%10, d); t/=10; }
+                      return sum == n;
+                 }
+              public static void main(String[] args)
+             {
+                  ArrayList<Integer> armstrong = new ArrayList<>();
+                for(String s : args) try
+                 {
+                     int n = Integer.parseInt(s);
+                     if(isArmstrong(n)) armstrong.add(n);
+                  } catch(Exception e) {}
+                 System.out.println(armstrong)
+             } 
+        }
+
+
+                        
+                                    Java    Slip-18
+
+
+      Q1)   Write a Java program to calculate area of Circle, Triangle & Rectangle.(Use Method 
+      Overloading) 
+
+    Ans:   import java.util.Scanner;
+              class AreaCalculator 
+             {
+                  double area(double r) { return Math.PI*r*r; }                 
+                  double area(double l,double w) { return l*w; }               
+                  double area(double b,double h,boolean t) { return 0.5*b*h; }  
+             }
+           public class AreaDemo
+          {
+               public static void main(String[] args) 
+               {
+                    Scanner sc=new Scanner(System.in);
+                    AreaCalculator c=new AreaCalculator();
+                   System.out.println("Circle area: "+c.area(sc.nextDouble()));
+                   System.out.println("Rectangle area: "+c.area(sc.nextDouble(),sc.nextDouble()));
+                  System.out.println("Triangle area: "+c.area(sc.nextDouble(),sc.nextDouble(),true));
+                   sc.close();
+               }
+          }
+
+
+                    
+                               Java   Slip-20
+
+
+     Q2)  Write a java program using AWT to create a Frame with title “TYBBACA”, 
+     background color RED. If user clicks on close button then frame should close. 
+
+     Ans:  import java.awt.*;
+              import java.awt.event.*;
+              public class SimpleFrameAWT
+             {
+                   public static void main(String[] args) 
+                  {
+                       Frame f = new Frame("TYBBACA");
+                       f.setSize(400, 300);
+                       f.setBackground(Color.RED);
+                      f.setLayout(null);
+                      f.setVisible(true);
+                     f.addWindowListener(new WindowAdapter()
+                      {
+                          public void windowClosing(WindowEvent e)
+                            {
+                                f.dispose();
+                             }
+                      });
+                 }
+            }
+
+
+                                      Java    Slip-21
+
+    Q1)  Write a java program to display each word from a file in reverse order.
+
+
+    Ans:  import java.io.File;
+              import java.io.FileNotFoundException;
+              import java.util.Scanner;
+              public class ReverseWordsFromFile
+             {
+                 public static void main(String[] args) 
+                {
+                  try {
+                          Scanner fileScanner = new Scanner(new File("input.txt")); // file name
+                          while (fileScanner.hasNext())
+                       {
+                          String word = fileScanner.next();
+                          String reversed = new StringBuilder(word).reverse().toString();
+                          System.out.println(reversed);
+                        }
+                       fileScanner.close();
+                 } catch (FileNotFoundException e) 
+                     {
+                         System.out.println("File not found!");
+                      }
+            }
+        }
+
+
+
+                                                Java    Slip-24
+
+
+   Q1)   Write a java program to count number of digits, spaces and characters from a file. 
+
+    Ans:  import java.io.File;
+             import java.util.Scanner;
+             public class CountFileElements
+             {
+                 public static void main(String[] args) 
+                   {
+                        int d=0,s=0,c=0;
+                        try (Scanner sc=new Scanner(new File("input.txt"))) 
+                          {
+                              while(sc.hasNextLine()) 
+                              for(char ch : sc.nextLine().toCharArray())
+                              if(Character.isDigit(ch)) d++;
+                             else if(Character.isWhitespace(ch)) s++;
+                             else c++;
+                           } catch(Exception e) { System.out.println("File not found!"); }
+
+                         System.out.println("Digits: "+d+"\nSpaces: "+s+"\nCharacters: "+c);
+                   }
+             }
+
+
+                                      Java    Slip-25
+
+    Q1)   Write a java program to check whether given string is palindrome or not.
+     
+      Ans:  import java.util.Scanner;
+               public class PalindromeCheck 
+              {
+                   public static void main(String[] args)
+                     {
+                         Scanner sc = new Scanner(System.in);
+                         System.out.print("Enter a string: ");
+                         String str = sc.nextLine();
+                         String rev = new StringBuilder(str).reverse().toString();
+                        if(str.equals(rev))
+                                System.out.println(str + " is a Palindrome");
+                        else
+                                System.out.println(str + " is not a Palindrome");
+                         sc.close();
+                   }
+              }
+
+
+                                 
